@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyderabad College Event Sponsors — The Ultimate Pitch Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0c10;
+    --surface: #13141a;
+    --card: #1a1b22;
+    --border: #2a2b35;
+    --accent: #f5a623;
+    --accent2: #00d4aa;
+    --accent3: #e05c7c;
+    --text: #e8eaf0;
+    --muted: #7a7d90;
+    --tag-bg: #1e2030;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0f1018 0%, #1a1030 50%, #0f1018 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(245,166,35,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: var(--muted);
+    margin-top: 10px;
+    font-size: 13px;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 10px;
+    padding: 20px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box::placeholder { color: var(--muted); }
+  .search-box:focus { border-color: var(--accent); }
+
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .stat-item {
+    padding: 14px 28px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stat-item .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-item .lbl {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+    padding: 24px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.3s ease forwards;
+    opacity: 0;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 32px rgba(245,166,35,0.1);
+  }
+  @keyframes fadeIn {
+    from { opacity:0; transform: translateY(12px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .num-badge {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: #000;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .card-title-wrap { flex: 1; }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .card-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .category-pill {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .card-body { padding: 14px 18px 18px; }
+
+  .info-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tag.hot { border-color: rgba(245,166,35,0.4); color: var(--accent); }
+
+  .section-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+    margin-top: 10px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .desc {
+    font-size: 12.5px;
+    color: #b0b3c6;
+    line-height: 1.65;
+  }
+
+  .pitch-box {
+    background: rgba(245,166,35,0.06);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #d4b483;
+    line-height: 1.6;
+  }
+  .pitch-box strong {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+
+  .why-box {
+    background: rgba(0,212,170,0.05);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #82d9cc;
+    line-height: 1.6;
+  }
+  .why-box strong {
+    display: block;
+    color: var(--accent2);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+
+  .shown-count {
+    text-align: center;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    grid-column: 1/-1;
+  }
+
+  /* CAT COLORS */
+  .cat-it    { background: #1a3a5c; color: #60b4ff; }
+  .cat-edtech{ background: #1a3320; color: #50e090; }
+  .cat-fin   { background: #2a1a3a; color: #c07aff; }
+  .cat-cloud { background: #1a2a3a; color: #60d0ff; }
+  .cat-media { background: #3a1a20; color: #ff7090; }
+  .cat-auto  { background: #2a2a0a; color: #e0d040; }
+  .cat-govt  { background: #1a3a3a; color: #40d0d0; }
+  .cat-startup{ background: #2a1a10; color: #ff9040; }
+
+  .num-it     { background: #60b4ff; }
+  .num-edtech { background: #50e090; }
+  .num-fin    { background: #c07aff; }
+  .num-cloud  { background: #60d0ff; }
+  .num-media  { background: #ff7090; }
+  .num-auto   { background: #e0d040; }
+  .num-govt   { background: #40d0d0; }
+  .num-startup{ background: #ff9040; }
+
+  @media(max-width:640px){
+    .grid { padding: 16px; grid-template-columns: 1fr; }
+    .controls { padding: 12px 16px; }
+    header { padding: 32px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 Top <span>50 Sponsors</span> for Hyderabad College Events</h1>
+  <p>The definitive pitch guide — who they are, why they sponsor, and exactly how to approach them for hackathons, tech fests & workshops.</p>
+  <div class="badge-row">
+    <span class="badge">✦ Deeply Researched</span>
+    <span class="badge">✦ Pitch-Ready</span>
+    <span class="badge">✦ Hyderabad Focus</span>
+    <span class="badge">✦ 2025–26</span>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="num">50</span><span class="lbl">Sponsors Listed</span></div>
+  <div class="stat-item"><span class="num">8</span><span class="lbl">Categories</span></div>
+  <div class="stat-item"><span class="num">100%</span><span class="lbl">Hyd-Active</span></div>
+  <div class="stat-item"><span class="num">₹₹₹</span><span class="lbl">Prize + Cash</span></div>
+  <div class="stat-item"><span class="num">🎯</span><span class="lbl">Pitch Tips</span></div>
+</div>
+
+<div class="controls">
+  <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search sponsor name, category, keyword...">
+  <button class="filter-btn active" onclick="filterCat('all',this)">All</button>
+  <button class="filter-btn" onclick="filterCat('it',this)">IT Giants</button>
+  <button class="filter-btn" onclick="filterCat('edtech',this)">EdTech</button>
+  <button class="filter-btn" onclick="filterCat('cloud',this)">Cloud/DevTools</button>
+  <button class="filter-btn" onclick="filterCat('fin',this)">Fintech/Banks</button>
+  <button class="filter-btn" onclick="filterCat('startup',this)">Startups</button>
+  <button class="filter-btn" onclick="filterCat('govt',this)">Govt/PSU</button>
+  <button class="filter-btn" onclick="filterCat('media',this)">Media/Platform</button>
+</div>
+
+<div class="grid" id="grid"></div>
+<div class="shown-count" id="shownCount"></div>
+
+<script>
+const sponsors = [
+  // ─── IT GIANTS ───
+  {
+    num:1, cat:'it', name:'TCS (Tata Consultancy Services)', hq:'HITECH City, Hyderabad',
+    about:'India\'s largest IT company with multiple campuses in Hyderabad (Synergy Park, HITEC City). Employs 10,000+ in the city.',
+    why:'Recruits thousands of engineers from Hyderabad colleges every year. Hackathons let them pre-screen talent and build brand loyalty before placements.',
+    pitch:'Lead with placement numbers: "X students from our college joined TCS last year." Offer them first-mover recruiting rights, stage time, and problem statement ownership. Mention TCS CodeVita and align your event theme with their innovation labs.',
+    tags:['Hackathons','Workshops','Placements','Brand Building'], heat:'🔥🔥🔥'
+  },
+  {
+    num:2, cat:'it', name:'Infosys', hq:'Pocharam Campus, Hyderabad',
+    about:'Global IT services giant with a 300+ acre campus in Hyderabad. Runs HackWithInfy — its own student hackathon series with national reach.',
+    why:'Actively hunts campus talent. Their HackWithInfy program runs across India specifically to find coders early before placements.',
+    pitch:'"Our hackathon format mirrors HackWithInfy — problem-solving under time pressure." Offer them a pre-placement interview slot for top performers. Ask them to set the problem statement — they love owning a domain.',
+    tags:['Hackathons','Pre-Placement','Problem Statements'], heat:'🔥🔥🔥'
+  },
+  {
+    num:3, cat:'it', name:'Wipro', hq:'Gachibowli, Hyderabad',
+    about:'Top-5 Indian IT firm with a large Hyderabad delivery center. Active in CSR and campus engagement programs.',
+    why:'Wipro\'s "Topgear" and campus connect programs are designed to build brand recall among students 2 years before graduation.',
+    pitch:'Offer them a "Wipro Innovation Challenge" track within your hackathon. Emphasize CSR alignment — skill development, diversity, sustainability-themed challenges.',
+    tags:['Sponsorship','CSR','Innovation'], heat:'🔥🔥🔥'
+  },
+  {
+    num:4, cat:'it', name:'Cognizant', hq:'Financial District, Hyderabad',
+    about:'Cognizant has a massive Hyderabad centre and sponsors "Cognizant CodeCraft" events. Highly active in campus hiring.',
+    why:'Their "Early Engagement" strategy targets students from 2nd year itself. College sponsorship is a direct pipeline investment.',
+    pitch:'Show them demographics — how many 3rd and 4th year CSE students attend. Offer banner space at entry + resume submission booth. They love "AI Innovation" themed tracks.',
+    tags:['Hiring','AI Events','Campus Branding'], heat:'🔥🔥🔥'
+  },
+  {
+    num:5, cat:'it', name:'Accenture', hq:'Nanakramguda, Hyderabad',
+    about:'Fortune 500 tech & consulting giant. Large Hyderabad campus. Runs Accenture Innovation Challenge nationally.',
+    why:'Sponsoring a college event = targeted brand exposure to 500–2000 potential hires at ₹1–3L compared to ₹50L job fair booths.',
+    pitch:'Frame it as "talent discovery" not just sponsorship. Offer them judge/mentor access — their consultants love judging. Align theme with Accenture\'s focus areas: GenAI, Cloud, Sustainability.',
+    tags:['Innovation Challenges','Judging','GenAI'], heat:'🔥🔥🔥'
+  },
+  {
+    num:6, cat:'it', name:'HCL Technologies', hq:'Madhapur, Hyderabad',
+    about:'₹1 lakh crore Indian IT company with a strong Hyderabad base. HCL Foundation runs college outreach programs.',
+    why:'HCL\'s "TechBee" early career program specifically targets engineering college students in Tier 2 cities.',
+    pitch:'Emphasize student numbers and media coverage. Offer a "HCL-powered hackathon track" and social media shoutouts. Link to their TechBee internship pipeline.',
+    tags:['Internships','Hackathons','Campus Connect'], heat:'🔥🔥'
+  },
+  {
+    num:7, cat:'it', name:'Tech Mahindra', hq:'HITEC City, Hyderabad',
+    about:'IT arm of the Mahindra Group. Large campus in Hyderabad. Runs "Code Gladiators" — one of India\'s biggest coding competitions.',
+    why:'Code Gladiators sponsors college coding events to funnel top performers into their own national competition.',
+    pitch:'"Be a regional qualifier host for Code Gladiators" — they\'ll fully fund the event and provide branding. Even if not, pitch your event as a warm-up to Code Gladiators.',
+    tags:['Coding Contests','Regional Events','Workshops'], heat:'🔥🔥🔥'
+  },
+  {
+    num:8, cat:'it', name:'Capgemini', hq:'Gachibowli, Hyderabad',
+    about:'French IT multinational with a big Hyderabad delivery centre. Runs "InfraChallenge" and has an active campus hiring program.',
+    why:'Capgemini specifically looks for hackathon exposure in resumes during their hiring process — they want to be the ones providing that exposure.',
+    pitch:'Show them past event turnout data + LinkedIn post reach. Offer them "Capgemini Campus Ambassador" visibility. Their HR team is extremely receptive to college event pitches.',
+    tags:['Hiring','Brand Exposure','Workshops'], heat:'🔥🔥'
+  },
+  {
+    num:9, cat:'it', name:'Mphasis', hq:'HITEC City, Hyderabad',
+    about:'Hyderabad-headquartered IT company focused on cloud and cognitive services. Mid-size but very active in college sponsorships.',
+    why:'Mphasis is growing fast and needs campus brand recognition. Sponsoring college fests at ₹50k–2L is their go-to marketing strategy.',
+    pitch:'Pitch as "exclusive title sponsor" opportunity — they\'re more likely to bite than the giants. Show your event branding materials. They love cybersecurity and cloud-themed events.',
+    tags:['Title Sponsor','Cloud','Cybersecurity'], heat:'🔥🔥'
+  },
+  {
+    num:10, cat:'it', name:'Cyient', hq:'HITEC City, Hyderabad (HQ)',
+    about:'Hyderabad-headquartered engineering services and technology solutions company. Listed on NSE. Very proud of its Hyderabad roots.',
+    why:'Cyient specifically champions local Hyderabad college talent as a company that was born here. Their CSR programs focus on engineering education.',
+    pitch:'"You\'re a Hyderabad company — be the face of Hyderabad\'s engineering talent." Their PR team loves this local angle. Propose a "Cyient Engineering Excellence Award" at your event.',
+    tags:['Engineering','Local Brand','CSR'], heat:'🔥🔥'
+  },
+  // ─── CLOUD / DEV TOOLS ───
+  {
+    num:11, cat:'cloud', name:'Microsoft India (Azure/MSFT)', hq:'Hyderabad (India HQ)',
+    about:'Microsoft\'s India headquarters is in Hyderabad. Azure, GitHub, and VS Code teams are all based here. Major sponsor of hackathons nationwide.',
+    why:'Microsoft sponsors college events globally to drive Azure student adoption and GitHub Copilot usage. Every student they hook early is a potential enterprise customer.',
+    pitch:'"Host a Azure-powered hackathon" — Microsoft will send engineers, provide Azure credits ($200+ per team), and provide full branding. Apply via Microsoft Learn Student Ambassadors program.',
+    tags:['Azure Credits','GitHub','Student Ambassadors','AI'], heat:'🔥🔥🔥'
+  },
+  {
+    num:12, cat:'cloud', name:'Google India (Cloud/GCP)', hq:'Hyderabad R&D Campus',
+    about:'Google has a major R&D campus in Hyderabad. Runs Google Developer Student Clubs (GDSC) across 100s of Hyderabad colleges.',
+    why:'GDSC is Google\'s student community arm — sponsoring events through GDSC is literally how Google builds developer loyalty among students.',
+    pitch:'"We have/want a GDSC chapter — support our annual tech fest." GDSC lead gets Google benefits including event support, swag, and speaker access. Massive brand value for any event.',
+    tags:['GDSC','GCP Credits','AI/ML','Cloud'], heat:'🔥🔥🔥'
+  },
+  {
+    num:13, cat:'cloud', name:'Amazon Web Services (AWS)', hq:'Hyderabad (major campus)',
+    about:'AWS has thousands of employees in Hyderabad. Runs AWS Educate, AWS Community Days, and sponsors hackathons aggressively.',
+    why:'AWS gives free credits and mentors to student events because every student who builds on AWS becomes a future enterprise AWS customer.',
+    pitch:'Apply to "AWS Educate" and "AWS Community Builders" programs. For your event: offer them a dedicated "Cloud Track" powered by AWS with S3, Lambda, and Bedrock challenges.',
+    tags:['AWS Credits','Cloud Track','AI/ML','DevOps'], heat:'🔥🔥🔥'
+  },
+  {
+    num:14, cat:'cloud', name:'IBM India', hq:'Whitefield + Hyderabad',
+    about:'IBM\'s India presence is massive. Runs IBM Call for Code globally — one of the world\'s largest civic hackathons.',
+    why:'IBM uses college sponsorships to promote Watson, watsonx AI, and IBM Cloud. Their CSR arm ("IBM Corporate Responsibility") has dedicated funds for student events.',
+    pitch:'"Bring IBM Call for Code to our campus" — IBM provides full branding, problem statements, mentors, and prizes. Their education team (IBM SkillsBuild) will respond quickly to emails.',
+    tags:['Call for Code','IBM Cloud','AI','CSR'], heat:'🔥🔥🔥'
+  },
+  {
+    num:15, cat:'cloud', name:'Qualcomm India', hq:'HITEC City, Hyderabad',
+    about:'Qualcomm has a large engineering team in Hyderabad focused on 5G, IoT, and chip design. Sponsors robotics and hardware hackathons.',
+    why:'Qualcomm needs future embedded systems and IoT engineers — college hackathons are where they identify top talent and build pipeline.',
+    pitch:'"Host a Qualcomm-powered IoT/Hardware track." They sponsor specific themed competitions. Cold email their Hyderabad campus HR or LinkedIn message their "University Relations" team.',
+    tags:['IoT','Hardware Hackathons','5G','Robotics'], heat:'🔥🔥'
+  },
+  {
+    num:16, cat:'cloud', name:'Oracle India', hq:'HITEC City, Hyderabad',
+    about:'Oracle has a huge Hyderabad campus (25,000+ employees). Oracle Academy provides free tools and curriculum to college CS departments.',
+    why:'Oracle Academy\'s mission is to put Oracle tools in every CS classroom. College events are a direct extension of this strategy.',
+    pitch:'Approach via "Oracle Academy partnership" — free curriculum tools in exchange for Oracle branding at events. Very easy approval. They also sponsor data-themed hackathons.',
+    tags:['Oracle Academy','Database','Cloud','Data'], heat:'🔥🔥'
+  },
+  // ─── EDTECH ───
+  {
+    num:17, cat:'edtech', name:'NxtWave', hq:'Hyderabad (Founded here)',
+    about:'Hyderabad-born edtech startup valued at $300M+. Trains students in full-stack, data science, and industry skills. T-Hub Startup Spotlight Award winner.',
+    why:'NxtWave\'s entire user base is engineering students in Tier 2–3 colleges. Sponsoring college fests is their primary marketing channel.',
+    pitch:'"Your users are literally sitting in this auditorium." Offer free event promotion to your student body in exchange for sponsorship. They respond fast — DM them on LinkedIn or email partnerships@nxtwave.tech',
+    tags:['Title Sponsor','Student Marketing','EdTech'], heat:'🔥🔥🔥'
+  },
+  {
+    num:18, cat:'edtech', name:'TalentSprint', hq:'Hyderabad (Founded here)',
+    about:'Hyderabad-based edtech running premium programs with IITs, IIMs, and ISB. Offers BootCamps in AI/ML, FinTech, and Deep Tech.',
+    why:'TalentSprint specifically targets engineering graduates for paid upskilling. College fests are their biggest lead generation channel.',
+    pitch:'"Let us run a TalentSprint-powered workshop track" — they\'ll send trainers, fund prizes, and give branded certificates. Very receptive to IEEE/ACM-organized events. Their marketing team is in Hyderabad.',
+    tags:['Workshops','AI/ML BootCamps','Certifications'], heat:'🔥🔥🔥'
+  },
+  {
+    num:19, cat:'edtech', name:'Edyst', hq:'Hyderabad',
+    about:'Hyderabad startup with 80% course completion rate and 50% placement ratio. Focuses on job-ready programming skills for students.',
+    why:'Edyst literally depends on engineering college partnerships for enrollments. College sponsorships = direct user acquisition at ₹500 per lead vs ₹3000 via digital ads.',
+    pitch:'Offer them a data booth, demo session, and PA announcement. Ask for ₹25k–1L sponsorship in exchange for QR code distribution to all attendees. Easy YES.',
+    tags:['Campus Marketing','Student Enrollment','Coding'], heat:'🔥🔥'
+  },
+  {
+    num:20, cat:'edtech', name:'Internshala', hq:'Gurugram (massive Hyd presence)',
+    about:'India\'s #1 internship platform with 1.5 crore+ students. Active in Hyderabad college ecosystems.',
+    why:'Internshala sponsors college fests to acquire new student signups. Every student at your fest is a potential user.',
+    pitch:'"Distribute Internshala premium codes as prizes." They love this. Their campus marketing team handles 100s of college tie-ups — email campusambassador@internshala.com',
+    tags:['Internship Platform','Prizes','Campus Ambassador'], heat:'🔥🔥🔥'
+  },
+  {
+    num:21, cat:'edtech', name:'Unstop (formerly D2C)', hq:'Delhi/Pan-India',
+    about:'India\'s #1 hackathon and competition platform. VNR Designathon 2026, IIT Hyderabad events, and 100s of Hyderabad events use Unstop.',
+    why:'Unstop is the platform where your event goes live. They sponsor/co-brand events in exchange for hosting them on their platform.',
+    pitch:'"Host our hackathon on Unstop" — they provide co-branding, free listing, and sometimes cash prizes. Email partnerships@unstop.com with event details.',
+    tags:['Event Platform','Co-Branding','Hackathon Listing'], heat:'🔥🔥🔥'
+  },
+  {
+    num:22, cat:'edtech', name:'HackerEarth', hq:'Bengaluru / active in Hyd',
+    about:'Developer assessment and hackathon platform used by 7M+ developers. Clients include Amazon, Microsoft, and 1000+ companies.',
+    why:'HackerEarth sponsors college hackathons to get students addicted to their platform, which companies then use for hiring.',
+    pitch:'"Power our hackathon with HackerEarth\'s platform." They provide free infrastructure for your online rounds, leaderboards, and judging. Email events@hackerearth.com',
+    tags:['Hackathon Infrastructure','Developer Platform'], heat:'🔥🔥'
+  },
+  {
+    num:23, cat:'edtech', name:'GeeksforGeeks', hq:'Noida/Pan-India',
+    about:'India\'s most-visited coding education site. Heavily used by Hyderabad engineering students. Active in college campus programs.',
+    why:'GfG campus ambassadors are everywhere. They sponsor events to drive premium subscription sign-ups and course purchases.',
+    pitch:'Offer them a dedicated "GfG Coding Sprint" session at your event. They\'ll sponsor prizes (usually premium course access worth ₹5k–25k per winner).',
+    tags:['Coding Platform','Campus Programs','Prizes'], heat:'🔥🔥🔥'
+  },
+  {
+    num:24, cat:'edtech', name:'LeetCode / InterviewBit (Scaler)', hq:'Bengaluru / active in Hyd',
+    about:'Scaler Academy (parent of InterviewBit) is aggressively expanding in Hyderabad. LeetCode partnerships through Scaler channels.',
+    why:'Scaler Academy targets students 6–18 months before placements. College tech fests are their #1 acquisition channel in Hyderabad.',
+    pitch:'"Run a Scaler-powered DSA workshop at our event." They\'ll fund ₹25k–1L for a placement prep session. Very high conversion — students love it, Scaler gets paid enrollments.',
+    tags:['DSA Workshops','Placement Prep','Sponsorship'], heat:'🔥🔥🔥'
+  },
+  // ─── FINTECH / BANKS ───
+  {
+    num:25, cat:'fin', name:'HDFC Bank', hq:'Mumbai / Large Hyd Presence',
+    about:'India\'s largest private bank. Has a dedicated "HDFC Bank SmartHub" and campus engagement programs across colleges.',
+    why:'HDFC Bank sees college students as future account holders and credit card customers. Sponsoring college events is brand-building for a 20-year relationship.',
+    pitch:'Approach their "SmartHub" vertical for event sponsorship. Emphasize FinTech-themed tracks. They sponsor events with ₹50k–5L budgets. Ask for "HDFC Bank FinTech Challenge" track.',
+    tags:['FinTech Track','Brand Building','Banking'], heat:'🔥🔥'
+  },
+  {
+    num:26, cat:'fin', name:'ICICI Bank / iMobile', hq:'HITEC City, Hyderabad',
+    about:'Major private bank with a large Hyderabad tech center. Their tech team (ICICI Bank Technology) is headquartered in Hyderabad.',
+    why:'ICICI\'s Hyderabad tech team actively sponsors hackathons to find fintech developers. Their iMobile app team looks for UX/dev talent.',
+    pitch:'"ICICI Tech is based in Hyderabad — you\'re sponsoring your own backyard." Propose a "Digital Banking Hackathon" track. Their CSR team handles college events.',
+    tags:['FinTech Hackathon','Banking Tech','CSR'], heat:'🔥🔥'
+  },
+  {
+    num:27, cat:'fin', name:'Zerodha / Rainmatter', hq:'Bengaluru / Active Hyd',
+    about:'India\'s #1 stockbroker. Rainmatter Foundation actively funds student initiatives. Very startup-friendly.',
+    why:'Zerodha sponsors coding events because they build with open-source and want to attract developer talent who understand financial markets.',
+    pitch:'Pitch a "Trading Algorithm Hackathon" or "Personal Finance Tech" track. Rainmatter Foundation is very easy to approach — they fund grassroots tech events freely.',
+    tags:['FinTech','Trading Hackathon','Open Source'], heat:'🔥🔥'
+  },
+  {
+    num:28, cat:'fin', name:'PayU India', hq:'Gurugram / Hyd Tech Ops',
+    about:'India\'s leading payment gateway with a tech team in Hyderabad. Owned by Prosus. Processes millions of transactions daily.',
+    why:'PayU needs developers who understand payment infrastructure. College events where fintech/web dev students gather are their prime hunting ground.',
+    pitch:'"Host a PayU-powered Payments Hackathon." They provide API sandbox access, problem statements, and cash prizes. Email their developer relations team.',
+    tags:['Payments','API Sandbox','FinTech Dev'], heat:'🔥🔥'
+  },
+  {
+    num:29, cat:'fin', name:'Groww', hq:'Bengaluru / Active Hyd',
+    about:'India\'s fastest-growing investment app with 10M+ users. Aggressively targeting young investors.',
+    why:'College students = future investors. Groww sponsors events to acquire users early and build brand affinity before graduation.',
+    pitch:'"Your target user is sitting in this hall." Offer them a "Financial Literacy Workshop" slot and app install QR code distribution. Easy and quick approval.',
+    tags:['Student Finance','Brand Building','Workshops'], heat:'🔥🔥'
+  },
+  // ─── GOVT / PSU ───
+  {
+    num:30, cat:'govt', name:'T-Hub', hq:'IIIT-H Campus, Hyderabad',
+    about:'India\'s largest startup incubator backed by Telangana Government. Houses 1000+ startups. Co-founded NxtWave, Darwinbox era companies.',
+    why:'T-Hub specifically exists to connect student innovators with the startup ecosystem. Sponsoring college hackathons is literally their mandate.',
+    pitch:'"T-Hub has a statutory duty to support student innovation in Telangana." Email their "Programs" team. They offer mentorship, speaker access, and sometimes cash. Include "startup tracks" in your event.',
+    tags:['Startup Connect','Government Backed','Incubation'], heat:'🔥🔥🔥'
+  },
+  {
+    num:31, cat:'govt', name:'NASSCOM', hq:'HITEC City, Hyderabad (South HQ)',
+    about:'India\'s premier IT industry association. Runs FutureSkills Prime and 10,000 Startups program. Deeply embedded in Hyderabad.',
+    why:'NASSCOM\'s FutureSkills program is literally designed to skill 4 million tech workers. College events are direct delivery channels.',
+    pitch:'"Align our event with FutureSkills Prime." NASSCOM provides certification tracks, speaker access, and co-branding. Email their "Industry Engagement" team or approach via local NASSCOM chapter.',
+    tags:['FutureSkills','Industry Connect','Certifications'], heat:'🔥🔥🔥'
+  },
+  {
+    num:32, cat:'govt', name:'DRDO (Defence R&D)', hq:'Hyderabad (main labs here)',
+    about:'DRDO has major labs in Hyderabad — DRDL, RCI, DLRL, etc. Regularly sponsors engineering college events through their JRDC program.',
+    why:'DRDO needs to attract top STEM talent. Sponsoring college events is their early talent pipeline for scientists and engineers.',
+    pitch:'"Position our hackathon as a feeder for DRDO internships." They sponsor through the JRDC (Junior Research Development Council). Robotics, aerospace, and defense-tech themes work best.',
+    tags:['Defense Tech','Research','Robotics'], heat:'🔥🔥'
+  },
+  {
+    num:33, cat:'govt', name:'MeitY (Ministry of Electronics & IT)', hq:'Delhi / Hyd Projects',
+    about:'Central government ministry running Digital India, AI for All, and Smart India Hackathon infrastructure. Directly funds college tech events.',
+    why:'MeitY\'s mandate includes skill development for India\'s digital economy. College events perfectly align with their mission.',
+    pitch:'"Apply your event as an SIH qualifier or Digital India initiative." MeitY provides problem statements, prize money (₹1L+), and national recognition. Apply via their Innovation portal.',
+    tags:['SIH','Digital India','Govt Prizes'], heat:'🔥🔥🔥'
+  },
+  {
+    num:34, cat:'govt', name:'Telangana State Government / IT&C Dept', hq:'Hyderabad',
+    about:'The Telangana IT, Electronics & Communications Department is one of India\'s most pro-startup state government bodies.',
+    why:'Telangana IT dept runs "Evoke", "Electrothon", and other state-level student programs. They co-sponsor events that align with Telangana\'s digital economy goals.',
+    pitch:'"Connect our event to Telangana\'s Innovation Mission." Approach through T-Hub or their IT & C portal. They provide certificates, media coverage, and sometimes prize money.',
+    tags:['State Govt','Innovation Mission','Media Coverage'], heat:'🔥🔥'
+  },
+  {
+    num:35, cat:'govt', name:'AICTE (All India Council for Technical Education)', hq:'Delhi / active in Hyd',
+    about:'Apex body for technical education in India. Runs AICTE IDEA Lab, Smart India Hackathon, and Startup India Innovation Hub.',
+    why:'AICTE provides institutional recognition and sometimes direct funding to college-level innovation events through their IDEA Lab program.',
+    pitch:'"Apply for AICTE IDEA Lab collaboration." AICTE provides official recognition letters, co-branding, and equipment grants. VNR VJIET already has an AICTE IDEA Lab.',
+    tags:['IDEA Lab','Institutional Support','SIH'], heat:'🔥🔥'
+  },
+  // ─── STARTUPS / HYDERABAD-BASED ───
+  {
+    num:36, cat:'startup', name:'Darwinbox', hq:'HITEC City, Hyderabad',
+    about:'Hyderabad unicorn ($1B+ valued) — India\'s leading HR tech platform. Used by 850+ enterprises. Grown entirely in Hyderabad.',
+    why:'Darwinbox is scaling rapidly and needs product, engineering, and data talent. College events are where they discover and court future hires.',
+    pitch:'"Your unicorn story started in Hyderabad. Be the brand that inspires the next generation here." Very receptive to campus branding. Offer them a "HR Tech Innovation Challenge" track.',
+    tags:['HRTech','Unicorn','Hyderabad Brand','Hiring'], heat:'🔥🔥🔥'
+  },
+  {
+    num:37, cat:'startup', name:'Qualminds', hq:'Hyderabad',
+    about:'IT training and staffing company based in Hyderabad. Already confirmed sponsor of VNR Designathon 2026.',
+    why:'Qualminds sponsors college events to generate leads for their training programs and build a talent pipeline for their staffing division.',
+    pitch:'"You\'re already at VNR — let\'s scale to more colleges." Show them multi-college reach. They respond well to direct LinkedIn messages to their founders.',
+    tags:['IT Training','Confirmed Sponsor','Staffing'], heat:'🔥🔥🔥'
+  },
+  {
+    num:38, cat:'startup', name:'ValueLabs', hq:'HITEC City, Hyderabad',
+    about:'Hyderabad-born software company with 5000+ employees. Consistently ranks in Hyderabad\'s top IT employers. Very community-focused.',
+    why:'ValueLabs is deeply rooted in Hyderabad and actively supports local engineering college ecosystems as part of their talent acquisition.',
+    pitch:'"ValueLabs was built by engineers from colleges like ours." Play the local pride card. They sponsor workshops, hackathons, and offer internship tracks as prizes.',
+    tags:['Local Brand','Internship Prizes','Workshops'], heat:'🔥🔥'
+  },
+  {
+    num:39, cat:'startup', name:'Tanla Platforms', hq:'HITEC City, Hyderabad',
+    about:'Hyderabad-listed company (NSE) — #1 platform for business messaging globally. Karix, Wisely are their products.',
+    why:'Tanla sponsors college events to attract CPaaS (Communications Platform as a Service) engineers and to build brand recognition among tech graduates.',
+    pitch:'"Hyderabad-listed, globally-trusted — your brand story resonates here." Approach their HR or marketing head via LinkedIn. Cloud communications and API hackathon tracks work well.',
+    tags:['CPaaS','Listed Company','Hyderabad Pride'], heat:'🔥🔥'
+  },
+  {
+    num:40, cat:'startup', name:'Marut Drones (AgriTech/Drone)', hq:'Hyderabad',
+    about:'Hyderabad-based drone technology startup. Recently partnered with Student Tribe (Dec 2024) for college workshops on drone technology.',
+    why:'Marut Drones explicitly seeks college partnerships to create a pipeline of drone pilots and agricultural drone operators.',
+    pitch:'"Your Student Tribe partnership shows you\'re college-ready. Let\'s do a drone hackathon." Very easy to approach — email info@marutdrones.com or DM on LinkedIn.',
+    tags:['Drones','AgriTech','Workshops','New Tech'], heat:'🔥🔥'
+  },
+  {
+    num:41, cat:'startup', name:'Skyroot Aerospace', hq:'Hyderabad',
+    about:'India\'s first private rocket company. Based in Hyderabad. Launched Vikram-S successfully. Raised $51M+ in funding.',
+    why:'Skyroot needs aerospace, embedded systems, and AI engineers. College hackathons are their primary talent discovery channel.',
+    pitch:'"Space tech starts here — sponsor a space-themed hackathon." Very exciting branding for students. Their outreach team actively engages with colleges. LinkedIn approach works well.',
+    tags:['Space Tech','Aerospace','Exciting Brand'], heat:'🔥🔥'
+  },
+  {
+    num:42, cat:'startup', name:'Recykal', hq:'Hyderabad',
+    about:'Hyderabad-based waste management tech startup. India\'s largest digital waste marketplace. Backed by top VCs.',
+    why:'Recykal is building a "green" brand and loves sponsoring sustainability-themed hackathons to attract engineers with purpose.',
+    pitch:'"Sustainability hackathon track — powered by Recykal." Perfect for events with eco/social-impact themes. They respond to college outreach quickly.',
+    tags:['Sustainability','GreenTech','Hackathons'], heat:'🔥🔥'
+  },
+  {
+    num:43, cat:'startup', name:'CropIn Technology', hq:'Bengaluru/Hyderabad ops',
+    about:'AI-powered agritech SaaS company. Strong presence in Hyderabad. Sponsors agriculture + AI themed college events.',
+    why:'CropIn needs data scientists and AI engineers. College hackathons with AgriTech tracks are targeted recruitment events for them.',
+    pitch:'"Host an AgriTech AI track" — CropIn will provide datasets, mentors, and prizes. Theme alignment is the key pitch here.',
+    tags:['AgriTech','AI/ML','Data Science Track'], heat:'🔥'
+  },
+  // ─── MEDIA / PLATFORM ───
+  {
+    num:44, cat:'media', name:'Devfolio', hq:'Bengaluru / Pan-India',
+    about:'India\'s #1 hackathon hosting platform. Powers 1000+ hackathons including ETHIndia. Free to use.',
+    why:'Devfolio co-brands events in exchange for hosting them on their platform. They want to be the go-to hackathon platform in every college.',
+    pitch:'"Host our hackathon on Devfolio" — they provide co-branding, free infrastructure, Web3 bounties via sponsors, and promotion to their 500k+ developer community.',
+    tags:['Hackathon Platform','Web3','Co-Branding'], heat:'🔥🔥🔥'
+  },
+  {
+    num:45, cat:'media', name:'Replit / GitHub Education', hq:'USA / Active India',
+    about:'GitHub Education gives free Pro accounts to all students + free event support kits. Replit provides collaborative coding environments.',
+    why:'GitHub wants every student\'s first code repo to be on GitHub. College event sponsorship = massive user acquisition.',
+    pitch:'Apply to GitHub Campus Expert program — they\'ll send swag bags, provide free Pro accounts for event prizes, and co-brand your event.',
+    tags:['Developer Tools','Free Swag','Code Platform'], heat:'🔥🔥🔥'
+  },
+  {
+    num:46, cat:'media', name:'Postman', hq:'Bengaluru / Global',
+    about:'World\'s most popular API testing tool, used by 30M+ developers. Active in Indian college hackathon ecosystem.',
+    why:'Postman sponsors hackathons to get student developers using their tool. Their "Postman Student Programs" have dedicated budgets for college events.',
+    pitch:'"Add an API challenge track powered by Postman." They send swag, provide licenses, and sometimes sponsor cash prizes. Email students@postman.com',
+    tags:['API','Developer Tools','Workshops'], heat:'🔥🔥'
+  },
+  {
+    num:47, cat:'media', name:'Notion / Figma (for Design events)', hq:'USA / Active India',
+    about:'Figma is India\'s most-used UI/UX tool. Notion is everywhere in college clubs. Both have active Indian campus programs.',
+    why:'Figma and Notion offer free licenses for student events in exchange for promotion. Design-themed hackathons like Designathon are their perfect venue.',
+    pitch:'"Design Hackathon powered by Figma." They provide free Figma org licenses, branded templates, and sometimes send goodies. Easy email to figma.com/community or notion.so/students',
+    tags:['Design Events','Free Tools','UI/UX'], heat:'🔥🔥'
+  },
+  {
+    num:48, cat:'media', name:'ACT Fibernet / Atria Convergence', hq:'Hyderabad',
+    about:'Hyderabad\'s #1 broadband provider. Previously sponsored BITS Pilani Hyderabad\'s ATMOS fest. Local brand.',
+    why:'ACT Fibernet sponsors college events to reach the 18–25 student demographic — their prime target for home broadband subscriptions.',
+    pitch:'"Hyderabad students are your future customers. Be our connectivity partner." Offer logo on banners, PA mention, and social media tag. Very reasonable sponsorship ask (₹25k–2L).',
+    tags:['Local Brand','Connectivity','Campus Events'], heat:'🔥🔥'
+  },
+  {
+    num:49, cat:'media', name:'Times of India / Hindustan Times (Education)', hq:'Hyd Bureau Active',
+    about:'Major national newspapers with Hyderabad bureaus. Their "Education Times" and "Times Ascent" actively cover college tech events.',
+    why:'Media sponsors college events in exchange for content — they get stories, you get free PR coverage across their print and digital platforms.',
+    pitch:'"Be our official media partner." They don\'t pay you — you get free coverage in exchange for logo placement. Reach them via their Hyderabad bureau education reporter.',
+    tags:['Media Partner','PR Coverage','Visibility'], heat:'🔥🔥'
+  },
+  {
+    num:50, cat:'media', name:'Red Bull India', hq:'Mumbai / Very active Hyd campus',
+    about:'Red Bull is one of India\'s most active college event sponsors. Has a dedicated "Red Bull Student Marketeer" program across Hyderabad colleges.',
+    why:'Red Bull\'s #1 marketing strategy in India is college events. They sponsor hackathons, gaming events, and fests to hand out product and build brand association with "performance culture".',
+    pitch:'"Hackathons are built for Red Bull — 24 hours of coding, energy, and performance." Contact their "Events & Culture" team or approach via Student Marketeer. They provide product + cash sponsorship.',
+    tags:['Energy Drink','Product Sponsor','24hr Events','Easy Approval'], heat:'🔥🔥🔥'
+  }
+];
+
+const catColor = {
+  it:'it', edtech:'edtech', fin:'fin', cloud:'cloud',
+  media:'media', auto:'auto', govt:'govt', startup:'startup'
+};
+const catLabel = {
+  it:'IT Giant', edtech:'EdTech', fin:'Fintech/Bank', cloud:'Cloud/DevTools',
+  media:'Media/Platform', auto:'Auto/Hardware', govt:'Govt/PSU', startup:'Startup'
+};
+
+let activeFilter = 'all';
+let searchTerm = '';
+
+function renderCards() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  let count = 0;
+  sponsors.forEach((s, i) => {
+    const matchCat = activeFilter === 'all' || s.cat === activeFilter;
+    const q = searchTerm.toLowerCase();
+    const matchSearch = !q ||
+      s.name.toLowerCase().includes(q) ||
+      s.about.toLowerCase().includes(q) ||
+      s.tags.some(t => t.toLowerCase().includes(q)) ||
+      s.why.toLowerCase().includes(q);
+    if (!matchCat || !matchSearch) return;
+    count++;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = (count * 0.04) + 's';
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="num-badge num-${s.cat}">${s.num}</div>
+        <div class="card-title-wrap">
+          <div class="card-title">${s.name}</div>
+          <div class="card-subtitle">📍 ${s.hq}</div>
+        </div>
+        <span class="category-pill cat-${s.cat}">${catLabel[s.cat]}</span>
+      </div>
+      <div class="card-body">
+        <div class="info-row">
+          ${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+          <span class="tag hot">${s.heat}</span>
+        </div>
+        <div class="section-label">About</div>
+        <div class="desc">${s.about}</div>
+        <div class="why-box"><strong>💡 Why They Sponsor</strong>${s.why}</div>
+        <div class="pitch-box"><strong>🎯 How To Pitch Them</strong>${s.pitch}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  if (count === 0) {
+    grid.innerHTML = '<div class="no-results">😕 No sponsors found matching your search. Try a different keyword.</div>';
+  }
+  document.getElementById('shownCount').textContent = `Showing ${count} of ${sponsors.length} sponsors`;
+}
+
+function filterCat(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  searchTerm = this.value;
+  renderCards();
+});
+
+renderCards();
+</script>
+</body>
+</html>
